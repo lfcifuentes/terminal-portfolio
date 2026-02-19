@@ -1,0 +1,92 @@
+@use '../../styles/variables' as v;
+@use '../../styles/mixins' as m;
+
+.commandLine {
+  display: flex;
+  align-items: center;
+  padding: v.$spacing-sm v.$spacing-md;
+  border-top: 1px solid var(--surface);
+  background: var(--bg-secondary);
+  flex-shrink: 0;
+  cursor: text;
+  flex-wrap: nowrap;
+
+  @include m.mobile {
+    padding: v.$spacing-xs v.$spacing-sm;
+    font-size: v.$font-sm;
+  }
+}
+
+.prompt {
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.user   { color: var(--green); }
+.at     { color: var(--text-dim); }
+.host   { color: var(--cyan); }
+.sep    { color: var(--text-dim); }
+.path   { color: var(--accent); }
+.dollar { color: var(--text-dim); }
+
+.inputWrapper {
+  // Stack mirror + input in the same grid cell; cursor sits next to mirror
+  display: grid;
+  grid-template-columns: auto auto 1fr;
+  align-items: center;
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+}
+
+// Invisible text mirror — same font/size as input, used only to measure width
+.inputMirror {
+  grid-column: 1;
+  grid-row: 1;
+  font-family: v.$font-mono;
+  font-size: inherit;
+  line-height: inherit;
+  white-space: pre;       // preserve spaces
+  visibility: hidden;     // takes up space but invisible
+  pointer-events: none;
+  user-select: none;
+}
+
+.cursor {
+  grid-column: 2;
+  grid-row: 1;
+  display: inline-block;
+  width: 8px;
+  height: 1.1em;
+  background: var(--cursor);
+  pointer-events: none;
+  @include m.blink-cursor;
+  opacity: 0.85;
+  align-self: center;
+
+  @include m.mobile {
+    display: none;
+  }
+}
+
+.input {
+  // Overlay on the same row, spanning all columns so it fills the wrapper
+  grid-column: 1 / -1;
+  grid-row: 1;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: var(--text);
+  font-family: v.$font-mono;
+  font-size: inherit;
+  line-height: inherit;
+  caret-color: transparent;
+  width: 100%;
+  min-width: 0;
+
+  &::selection {
+    background: var(--selection);
+  }
+}

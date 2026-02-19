@@ -1,0 +1,57 @@
+@use 'variables' as v;
+
+// Glow text effect (used in green + hacker themes)
+@mixin glow($color: var(--text)) {
+  text-shadow: 0 0 6px $color, 0 0 12px $color;
+}
+
+// Conditional glow based on theme variable
+@mixin theme-glow {
+  @media screen {
+    text-shadow: calc(var(--glow-intensity, 0) * 0px) calc(var(--glow-intensity, 0) * 0px)
+      calc(var(--glow-intensity, 0) * 8px) var(--glow-color, transparent);
+  }
+}
+
+// Scrollbar styling
+@mixin custom-scrollbar {
+  &::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  &::-webkit-scrollbar-track {
+    background: var(--bg);
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background: var(--scrollbar);
+    border-radius: 3px;
+
+    &:hover {
+      background: var(--text-dim);
+    }
+  }
+}
+
+// Responsive helper
+@mixin mobile {
+  @media (max-width: v.$bp-mobile) {
+    @content;
+  }
+}
+
+@mixin tablet {
+  @media (max-width: v.$bp-tablet) {
+    @content;
+  }
+}
+
+// Blinking cursor animation
+@mixin blink-cursor {
+  animation: blink 1s step-end infinite;
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}

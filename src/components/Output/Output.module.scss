@@ -1,0 +1,111 @@
+@use '../../styles/variables' as v;
+@use '../../styles/mixins' as m;
+
+.output {
+  flex: 1;
+  overflow-y: auto;
+  padding: v.$spacing-md;
+  padding-bottom: v.$spacing-sm;
+  @include m.custom-scrollbar;
+
+  @include m.mobile {
+    padding: v.$spacing-sm;
+    font-size: v.$font-sm;
+  }
+}
+
+.line {
+  min-height: 1.4em;
+  word-break: break-word;
+
+  pre {
+    font-family: inherit;
+    white-space: pre-wrap;
+    word-break: break-word;
+    margin: 0;
+  }
+}
+
+// Color variants
+.dim    { color: var(--text-dim); }
+.accent { color: var(--accent); font-weight: bold; }
+.accentAlt { color: var(--accent-alt); }
+.green  { color: var(--green); }
+.cyan   { color: var(--cyan); }
+.yellow { color: var(--yellow); }
+.red    { color: var(--red); }
+.orange { color: var(--orange); }
+.error  { color: var(--red); }
+
+.banner {
+  color: var(--accent);
+  white-space: pre;
+  line-height: 1.2;
+  @include m.theme-glow;
+
+  @include m.mobile {
+    font-size: 0.45rem;
+    line-height: 1.15;
+  }
+}
+
+.helpRow {
+  color: var(--text);
+  font-family: v.$font-mono;
+
+  // command part highlighted
+  &::first-line {
+    color: var(--cyan);
+  }
+}
+
+// Prompt line (echoed command)
+.promptLine {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0;
+  min-height: 1.4em;
+  margin-top: v.$spacing-xs;
+}
+
+.promptCmd {
+  color: var(--text);
+}
+
+// Prompt pieces
+.prompt {
+  display: inline-flex;
+  flex-wrap: nowrap;
+  white-space: nowrap;
+  margin-right: 4px;
+}
+
+.promptUser { color: var(--green); }
+.promptAt   { color: var(--text-dim); }
+.promptHost { color: var(--cyan); }
+.promptSep  { color: var(--text-dim); }
+.promptPath { color: var(--accent); }
+.promptDollar { color: var(--text-dim); margin-left: 2px; }
+
+// Contact links
+.linkLabel {
+  color: var(--text-dim);
+  font-family: v.$font-mono;
+}
+
+.link {
+  color: var(--cyan);
+  text-decoration: none;
+  font-family: v.$font-mono;
+  transition: color 0.15s ease;
+
+  &:hover {
+    color: var(--accent);
+    text-decoration: underline;
+  }
+
+  &:visited {
+    color: var(--cyan);
+  }
+}

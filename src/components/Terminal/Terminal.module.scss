@@ -1,0 +1,70 @@
+@use '../../styles/variables' as v;
+@use '../../styles/mixins' as m;
+
+.terminal {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: v.$terminal-max-width;
+  height: 100%;
+  margin: 0 auto;
+  background: var(--bg);
+  border-left: 1px solid var(--surface);
+  border-right: 1px solid var(--surface);
+  position: relative;
+
+  @include m.tablet {
+    max-width: 100%;
+    border: none;
+  }
+}
+
+// Title bar (macOS-like)
+.titleBar {
+  display: flex;
+  align-items: center;
+  padding: 10px v.$spacing-md;
+  background: var(--bg-secondary);
+  border-bottom: 1px solid var(--surface);
+  flex-shrink: 0;
+  gap: v.$spacing-sm;
+}
+
+.dots {
+  display: flex;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+
+  &.red    { background: #ff5f57; }
+  &.yellow { background: #febc2e; }
+  &.green  { background: #28c840; }
+}
+
+.title {
+  flex: 1;
+  text-align: center;
+  font-size: v.$font-sm;
+  color: var(--text-dim);
+  user-select: none;
+}
+
+.themeTag {
+  font-size: v.$font-sm;
+  color: var(--accent);
+  opacity: 0.7;
+  flex-shrink: 0;
+}
+
+// Body
+.body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  overflow: hidden;
+}

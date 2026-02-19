@@ -1,0 +1,84 @@
+@use 'variables' as v;
+@use 'mixins' as m;
+@use 'themes/dracula';
+@use 'themes/green';
+@use 'themes/hacker';
+
+// Default theme fallback (dracula)
+// :root {
+//   --bg: #282a36;
+//   --bg-secondary: #1e1f29;
+//   --surface: #44475a;
+//   --text: #f8f8f2;
+//   --text-dim: #6272a4;
+//   --accent: #bd93f9;
+//   --accent-alt: #ff79c6;
+//   --green: #50fa7b;
+//   --cyan: #8be9fd;
+//   --red: #ff5555;
+//   --yellow: #f1fa8c;
+//   --orange: #ffb86c;
+//   --prompt: #50fa7b;
+//   --prompt-at: #bd93f9;
+//   --cursor: #f8f8f2;
+//   --scrollbar: #44475a;
+//   --selection: #44475a;
+//   --glow-intensity: 0;
+//   --glow-color: transparent;
+// }
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: v.$font-mono;
+  font-size: v.$font-base;
+  line-height: 1.6;
+  transition: background-color v.$transition-normal, color v.$transition-normal;
+}
+
+#root {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+::selection {
+  background: var(--selection);
+  color: var(--text);
+}
+
+// Global link styles
+a {
+  color: var(--cyan);
+  text-decoration: none;
+
+  &:hover {
+    text-decoration: underline;
+    color: var(--accent);
+  }
+}
+
+// Utility classes
+.text-accent { color: var(--accent); }
+.text-green  { color: var(--green); }
+.text-cyan   { color: var(--cyan); }
+.text-red    { color: var(--red); }
+.text-yellow { color: var(--yellow); }
+.text-orange { color: var(--orange); }
+.text-dim    { color: var(--text-dim); }
+.text-accent-alt { color: var(--accent-alt); }
